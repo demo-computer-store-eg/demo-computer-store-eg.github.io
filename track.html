@@ -84,7 +84,7 @@ const T={
  fail:{ar:'حصلت مشكلة في الاتصال. حاول مرة أخرى بعد قليل.',en:'A connection problem occurred. Please try again shortly.'},
  badlink:{ar:'الرابط ده مش شغال. تأكد إنك فتحت الرابط كامل من رسالة المحل.',en:'This link is not valid. Make sure you opened the full link from the shop message.'},
  problem:{ar:'المشكلة',en:'Problem'},
- device:{ar:'الجهاز',en:'Device'},status:{ar:'الحالة',en:'Status'},price:{ar:'السعر المتفق عليه',en:'Quoted price'},note:{ar:'ملاحظة من المحل',en:'Note from the shop'},
+ device:{ar:'الجهاز',en:'Device'},status:{ar:'الحالة',en:'Status'},price:{ar:'السعر',en:'Price'},note:{ar:'ملاحظة من المحل',en:'Note from the shop'},
  ready:{ar:'جهازك جاهز للاستلام من الفرع، برجاء إحضار الإيصال.',en:'Your device is ready for pickup. Please bring your receipt.'},
  egp:{ar:'ج.م',en:'EGP'}};
 function cls(s){return s==='تم التسليم'?'t-green':s==='جاهز للتسليم'?'t-blue':(s==='مرفوض'||s==='ملغي')?'t-red':'t-amber'}
@@ -130,6 +130,7 @@ document.getElementById('f').onsubmit=async function(e){
  let h='<div class="rcard">';
  h+='<div class="rrow"><b>'+T.device[L()]+'</b><span style="direction:ltr">'+esc(d.device||'')+'</span></div>';
  h+='<div class="rrow"><b>'+T.status[L()]+'</b><span class="rtag '+cls(d.status)+'">'+esc(st)+'</span></div>';
+ if(d.problem)h+='<div class="rrow"><b>'+T.problem[L()]+'</b><span>'+esc(d.problem)+'</span></div>';
  if(d.price!=null)h+='<div class="rrow"><b>'+T.price[L()]+'</b><span>'+Number(d.price).toLocaleString('en-US')+' '+T.egp[L()]+'</span></div>';
  if(d.note)h+='<div class="rrow"><b>'+T.note[L()]+'</b><span>'+esc(d.note)+'</span></div>';
  h+='</div>';
