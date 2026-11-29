@@ -82,11 +82,35 @@ const T={
  notfound:{ar:'لا يوجد إيصال بهذه البيانات. تأكد من رقم الإيصال ورقم الموبايل وحاول مرة أخرى.',en:'No receipt matches these details. Check the receipt number and mobile number, then try again.'},
  busy:{ar:'محاولات كثيرة خلال وقت قصير. انتظر دقيقة وحاول مرة أخرى.',en:'Too many attempts in a short time. Wait a minute and try again.'},
  fail:{ar:'حصلت مشكلة في الاتصال. حاول مرة أخرى بعد قليل.',en:'A connection problem occurred. Please try again shortly.'},
+ badlink:{ar:'الرابط ده مش شغال. تأكد إنك فتحت الرابط كامل من رسالة المحل.',en:'This link is not valid. Make sure you opened the full link from the shop message.'},
  device:{ar:'الجهاز',en:'Device'},status:{ar:'الحالة',en:'Status'},price:{ar:'السعر المتفق عليه',en:'Quoted price'},note:{ar:'ملاحظة من المحل',en:'Note from the shop'},
  ready:{ar:'جهازك جاهز للاستلام من الفرع، برجاء إحضار الإيصال.',en:'Your device is ready for pickup. Please bring your receipt.'},
  egp:{ar:'ج.م',en:'EGP'}};
 function cls(s){return s==='تم التسليم'?'t-green':s==='جاهز للتسليم'?'t-blue':(s==='مرفوض'||s==='ملغي')?'t-red':'t-amber'}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+const TK=(location.hash||'').match(/[#&]t=([0-9a-fA-F-]{36})/);
+if(TK){
+ const topp=document.querySelector('.top p');
+ if(topp)topp.innerHTML='<span class="ar">رابط متابعة مباشر من المحل - يعرض حالة الجهاز فقط.</span><span class="en">Direct tracking link from the shop - shows device status only.</span>';
+ document.getElementById('f').style.display='none';
+ const res=document.getElementById('res');
+ (async()=>{
+  let d;
+  try{
+   const r=await fetch('https://cqcyzoglywmpkmpavgdh.supabase.co/rest/v1/rpc/repair_status_track',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:TK[1]})});
+   d=await r.json();
+  }catch(_){res.innerHTML='<div class="err">'+T.fail[L()]+'</div>';return}
+  if(!d||d.found!==true){res.innerHTML='<div class="err">'+(d&&d.busy?T.busy[L()]:T.badlink[L()])+'</div>';return}
+  const st=L()==='en'?(SEN[d.status]||d.status):d.status;
+  let h='<div class="rcard">';
+  h+='<div class="rrow"><b>'+T.device[L()]+'</b><span style="direction:ltr">'+esc(d.device||'')+'</span></div>';
+  h+='<div class="rrow"><b>'+T.status[L()]+'</b><span class="rtag '+cls(d.status)+'">'+esc(st)+'</span></div>';
+  if(d.note)h+='<div class="rrow"><b>'+T.note[L()]+'</b><span>'+esc(d.note)+'</span></div>';
+  h+='</div>';
+  if(d.status==='جاهز للتسليم')h+='<p class="mut2">'+T.ready[L()]+'</p>';
+  res.innerHTML=h;
+ })();
+}
 document.getElementById('f').onsubmit=async function(e){
  e.preventDefault();
  const rid=parseInt(document.getElementById('rid').value,10);
