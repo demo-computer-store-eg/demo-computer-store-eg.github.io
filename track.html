@@ -108,7 +108,7 @@ if(TK){
   h+='<div class="rrow"><b>'+T.status[L()]+'</b><span class="rtag '+cls(d.status)+'">'+esc(st)+'</span></div>';
   if(d.note)h+='<div class="rrow"><b>'+T.note[L()]+'</b><span>'+esc(d.note)+'</span></div>';
   if(d.problem)h+='<div class="rrow"><b>'+T.problem[L()]+'</b><span>'+esc(d.problem)+'</span></div>';
-  if(d.price!=null&&Number(d.price)>0)h+='<div class="rrow"><b>'+T.price[L()]+'</b><span>'+Number(d.price).toLocaleString('en-US')+' '+T.egp[L()]+'</span></div>';else if((d.price==null||Number(d.price)===0)&&(d.status==='جاهز للتسليم'||d.status==='تم التسليم'))h+='<div class="rrow"><b>'+T.price[L()]+'</b><span>'+T.free[L()]+'</span></div>';
+  if(d.price!=null&&Number(d.price)>0)h+='<div class="rrow"><b>'+T.price[L()]+'</b><span>'+Number(d.price).toLocaleString('en-US')+' '+T.egp[L()]+'</span></div>';else if(String(d.service||'').trim()==='Free Service')h+='<div class="rrow"><b>'+T.price[L()]+'</b><span>'+T.free[L()]+'</span></div>';
   h+='</div>';
   if(d.status==='جاهز للتسليم')h+='<p class="mut2">'+T.ready[L()]+'</p>';
   res.innerHTML=h;
@@ -131,7 +131,7 @@ document.getElementById('f').onsubmit=async function(e){
  h+='<div class="rrow"><b>'+T.device[L()]+'</b><span style="direction:ltr">'+esc(d.device||'')+'</span></div>';
  h+='<div class="rrow"><b>'+T.status[L()]+'</b><span class="rtag '+cls(d.status)+'">'+esc(st)+'</span></div>';
  if(d.problem)h+='<div class="rrow"><b>'+T.problem[L()]+'</b><span>'+esc(d.problem)+'</span></div>';
- if(d.price!=null&&Number(d.price)>0)h+='<div class="rrow"><b>'+T.price[L()]+'</b><span>'+Number(d.price).toLocaleString('en-US')+' '+T.egp[L()]+'</span></div>';else if((d.price==null||Number(d.price)===0)&&(d.status==='جاهز للتسليم'||d.status==='تم التسليم'))h+='<div class="rrow"><b>'+T.price[L()]+'</b><span>'+T.free[L()]+'</span></div>';
+ if(d.price!=null&&Number(d.price)>0)h+='<div class="rrow"><b>'+T.price[L()]+'</b><span>'+Number(d.price).toLocaleString('en-US')+' '+T.egp[L()]+'</span></div>';else if(String(d.service||'').trim()==='Free Service')h+='<div class="rrow"><b>'+T.price[L()]+'</b><span>'+T.free[L()]+'</span></div>';
  if(d.note)h+='<div class="rrow"><b>'+T.note[L()]+'</b><span>'+esc(d.note)+'</span></div>';
  h+='</div>';
  if(d.status==='جاهز للتسليم')h+='<p class="mut2">'+T.ready[L()]+'</p>';
