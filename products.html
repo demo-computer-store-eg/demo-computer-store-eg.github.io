@@ -138,6 +138,7 @@ var th=e.target.closest("[data-t]");if(th&&SP){e.preventDefault();PVI=parseInt(t
 var mi=e.target.closest("#pvm");if(mi&&SP&&LB===null){LB=SP;LBI=PVI;lbShow();document.getElementById("lb").classList.add("on");document.body.style.overflow="hidden";return}
 });
 var hs=location.hash.replace("#","");if(hs&&cats.indexOf(hs)>-1)cat=hs;
+window.addEventListener("hashchange",function(){var h2=location.hash.replace("#","");if(h2&&cats.indexOf(h2)>-1){cat=h2;sub="all";lim=24;render();window.scrollTo(0,0)}else if(!h2){cat="all";sub="all";lim=24;render()}});
 try{var v=localStorage.getItem(k);if(v==="en"||v==="ar")h.lang=v}catch(e){}if(location.hash==="#en")h.lang="en";
 document.getElementById("lang").onclick=function(){var l=h.lang==="ar"?"en":"ar";try{localStorage.setItem(k,l)}catch(e){}set(l)};
 
