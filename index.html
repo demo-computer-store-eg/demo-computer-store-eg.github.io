@@ -263,6 +263,16 @@ function endDrag(){
 window.addEventListener("pointerup",endDrag);
 window.addEventListener("pointercancel",endDrag);
 sl.addEventListener("dragstart",function(e){e.preventDefault()});
+/* auto-rotate */
+var AUTO_MS=6000,autoT=null,autoPaused=false;
+function autoStart(){autoStop();autoT=setInterval(function(){if(autoPaused||document.hidden)return;go(idx+1);},AUTO_MS);}
+function autoStop(){if(autoT){clearInterval(autoT);autoT=null;}}
+sl.addEventListener("pointerenter",function(){autoPaused=true;});
+sl.addEventListener("pointerleave",function(){autoPaused=false;});
+sl.addEventListener("click",function(){autoStart();});
+document.addEventListener("visibilitychange",function(){autoPaused=document.hidden;});
+autoStart();
+
 function goSearch(){location.href="products.html"}
 document.getElementById("qgo").addEventListener("click",goSearch);
 document.getElementById("q").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();goSearch()}});
@@ -283,5 +293,5 @@ applyLang(v==="en"||v==="ar"?v:"ar");
 go(0,false);
 })();
 </script>
-<script>(function(){var B="20261203b";function go(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===B)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.build)return;u.searchParams.set("v",j.build);location.replace(u.toString())}).catch(function(){})}if(document.readyState==="complete")go();else window.addEventListener("load",go)})();</script></body>
+<script>(function(){var B="20261203a";function go(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===B)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.build)return;u.searchParams.set("v",j.build);location.replace(u.toString())}).catch(function(){})}if(document.readyState==="complete")go();else window.addEventListener("load",go)})();</script></body>
 </html>
