@@ -547,18 +547,24 @@ var NAV = [
 ];
 var route = { page: "dashboard", param: null };
 
+var EXTRA_PAGES = { item: "inventory", customer: "customers", supplier: "suppliers" };
 function parseHash(){
   var h = (location.hash || "").replace(/^#\/?/, "");
   var parts = h.split("/");
   var page = parts[0] || "dashboard";
-  if(!NAV.some(function(x){ return x.id === page; })) page = "dashboard";
+  var known = NAV.some(function(x){ return x.id === page; }) || EXTRA_PAGES.hasOwnProperty(page);
+  if(!known) page = "dashboard";
   route = { page: page, param: parts[1] || null };
+}
+function activeNav(){
+  return EXTRA_PAGES[route.page] || route.page;
 }
 function go(path){ location.hash = "#/" + path; }
 
 function renderNav(){
+  var act = activeNav();
   var html = NAV.map(function(x){
-    return '<a href="#/' + x.id + '" class="' + (route.page === x.id ? "on" : "") + '"><span class="ic">' + x.ic + '</span>' + x.label + '</a>';
+    return '<a href="#/' + x.id + '" class="' + (act === x.id ? "on" : "") + '"><span class="ic">' + x.ic + '</span>' + x.label + '</a>';
   }).join("");
   el("sideNav").innerHTML = html;
   el("mobileNav").innerHTML = html;
