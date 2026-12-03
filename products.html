@@ -118,7 +118,7 @@ function teaser(p){
 function esc(x){return String(x).replace(/[&<>"]/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]})}
 function specLine(p){if(!p||!p.specs||!p.specs.length)return "";return p.specs.filter(function(s){return !(s&&s[2]==="h")}).map(function(s){return String((s&&(s[1]||s[0]))||"")}).filter(function(x){return x}).join(" \u00b7 ")}
 function msg(p){var n=(p&&p.name)||String(p||"");var sl=specLine(p);var hd=h.lang==="ar"?"السلام عليكم، عايز أطلب: "+n:"Hello, I would like to order: "+n;return sl?hd+"\n"+(h.lang==="ar"?"المواصفات: ":"Specs: ")+sl:hd}
-var brand="all";function brandOf(p){var n=(p&&p.name)||"";if(/^tp-?link/i.test(n))return "TP-Link";var m=n.match(/^[A-Za-z][A-Za-z0-9\.\-]*/);return m?m[0]:"";}
+var brand="all";var BRANDS=["TP-Link","Tapo","Mercusys","Rapoo","Dell","HP","Lenovo","Forev","Kisonli","Terabyte","Jedel","R8","Founder","Ovleng","Akai","G-max","Arraja","Pansen","Steren","Aaro","AULA","Onikuma","BUTFULAKE","Kotion","Pheom","Z link","Shield"];function brandOf(p){var n=((p&&p.name)||"").toLowerCase();for(var i=0;i<BRANDS.length;i++){var b=BRANDS[i].toLowerCase();if(n.indexOf(b)===0)return BRANDS[i];if(n.indexOf(b.replace(/-/g," "))===0)return BRANDS[i];}return "";}
 function order(){var a=[],byc={};cats.forEach(function(c){byc[c]=[]});P.forEach(function(p){byc[p.cat].push(p)});var more=true,i=0;while(more){more=false;cats.forEach(function(c){if(byc[c][i]){a.push(byc[c][i]);more=true}});i++}return a}
 var ORD=order();
 function bar(){var b=document.getElementById("bar");var n={all:P.length};cats.forEach(function(c){n[c]=0});P.forEach(function(p){n[p.cat]++});
