@@ -98,7 +98,7 @@ Object.keys(C.categories).forEach(function(c){if(cats.indexOf(c)>-1){cats.splice
 cats=Object.keys(C.categories).filter(function(c){return cats.indexOf(c)>-1}).concat(cats.filter(function(c){return !C.categories[c]}));
 function cl(c){var o=C.categories[c]||{};return{ar:o.ar||c,en:o.en||c,icon:o.icon||"\uD83D\uDCE6"}}
 function sl(s){var o=C.subcategories&&C.subcategories[s];return o?{ar:o[0],en:o[1]}:{ar:s,en:s}}
-function specHTML(list){var out="",open=false;list.forEach(function(s){if(s&&s[2]==="h"){if(open){out+="</ul>";open=false;}out+='<div class="spg">'+esc(t({ar:s[0],en:s[1]}))+"</div>";}else{if(!open){out+="<ul>";open=true;}out+='<li style="unicode-bidi:isolate">'+esc(t({ar:s[0],en:s[1]}))+"</li>";}});if(open)out+="</ul>";return out;} function psub(p){return p.sub||(p.cat==="laptops"&&p.name?p.name.split(" ")[0]:null)}
+function specHTML(list){var out="",open=false;list.forEach(function(s){if(s&&s[2]==="h"){if(open){out+="</ul>";open=false;}out+='<div class="spg">'+esc(t({ar:s[0],en:s[1]}))+"</div>";}else{if(!open){out+="<ul>";open=true;}var v=esc(t({ar:s[0],en:s[1]}));var lat=/^[\x00-\x7F]/.test(String(t({ar:s[0],en:s[1]})));out+="<li>"+(lat?'<span dir="ltr" style="unicode-bidi:isolate">'+v+"</span>":v)+"</li>";}});if(open)out+="</ul>";return out;} function psub(p){return p.sub||(p.cat==="laptops"&&p.name?p.name.split(" ")[0]:null)}
 function t(o){return h.lang==="ar"?o.ar:o.en}
 function teaser(p){
  if(!p||!p.specs||!p.specs.length)return "";
