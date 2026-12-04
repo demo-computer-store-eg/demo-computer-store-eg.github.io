@@ -1,0 +1,41 @@
+name: split-image-packs
+on: push
+permissions:
+  contents: write
+jobs:
+  split:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Split packs into image files
+        run: |
+          python3 - <<'PY'
+          import re, urllib.request, os, json, base64
+          packs = ["images-1.js", "images-2.js", "images-3.js", "images-4.js", "images-5.js", "images-6.js", "images-7.js", "images-8.js", "images-9.js", "images-10.js", "images-11.js", "images-12.js", "images-13.js", "images-14.js", "images-15.js", "images-16.js", "images-17.js", "images-18.js", "images-19.js", "images-20.js", "images-21.js", "images-22.js", "images-23.js", "images-24.js", "images-25.js", "images-26.js", "images-27.js", "images-28.js", "images-29.js", "images-30.js", "images-31.js", "images-32.js", "images-33.js", "images-34.js", "images-35.js", "images-36.js", "images-37.js", "images-38.js", "images-39.js", "images-40.js", "images-41.js", "images-42.js", "lp-1.js", "lp-2.js", "lp-3.js", "lp-4.js", "lp-5.js", "lp-6.js", "images-45.js", "images-46.js", "images-47.js", "images-48.js", "images-49.js", "images-50.js", "images-51.js"]
+          base = "https://demo-computer-store-eg.github.io/"
+          IM = {}
+          for f in packs:
+              try:
+                  t = urllib.request.urlopen(base + f, timeout=30).read().decode("utf-8", "replace")
+              except Exception as e:
+                  print("skip", f, e)
+                  continue
+              for m in re.finditer(r'"([A-Za-z0-9_\-]+)"\s*:\s*"data:image/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)"', t):
+                  IM[m.group(1)] = (m.group(2), m.group(3))
+          print("keys", len(IM))
+          os.makedirs("img", exist_ok=True)
+          ext = {}
+          for k, (e, b) in IM.items():
+              x = "jpg" if e == "jpeg" else e
+              open("img/%s.%s" % (k, x), "wb").write(base64.b64decode(b))
+              ext[k] = x
+          open("imgmap.js", "w").write("window.DEMO_IMG_EXT=" + json.dumps(ext, separators=(",", ":")) + ";\n")
+          print("written", len(ext))
+          PY
+          git config user.name "demo-site-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git rm -q .github/workflows/split-image-packs.yml
+          git add img imgmap.js
+          git commit -q -m "img: serve product images as individual files + imgmap" || echo "nothing to commit"
+          git push
