@@ -1,24 +1,3 @@
-name: finish-batch
-on: push
-permissions:
-  contents: write
-jobs:
-  finish:
-    if: github.actor != 'github-actions[bot]'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Finish batch wiring
-        run: |
-          python3 - <<'PY'
-          import os, re, glob
-          moved = 0
-          for f in glob.glob('*.jpg') + glob.glob('*.png'):
-              if re.match(r'^(ld|pk|ea|ug)_\d+\.(jpg|png)$', f):
-                  os.replace(f, os.path.join('img', f)); moved += 1
-          print('moved', moved)
-          PY
-          cat > catalog-2.js <<'DEMOCAT_END'
 // DEMO catalog batch 2: four Saudi Technology wholesale lists (Dec 2026).
 // Loaded after catalog.js. Prices = wholesale x1.5, rounded to nearest 5 EGP.
 (function(){
@@ -387,20 +366,3 @@ var add=[
 ];
 for(var i=0;i<add.length;i++) C.products.push(add[i]);
 })();
-
-DEMOCAT_END
-          python3 - <<'PY'
-          html = open('products.html', encoding='utf-8').read()
-          if 'catalog-2.js' not in html:
-              a = '<script src="catalog.js?v=20261203b8"></script>'
-              assert a in html
-              html = html.replace(a, a + '<script src="catalog-2.js?v=20261204c1"></script>', 1)
-              open('products.html','w',encoding='utf-8').write(html)
-              print('patched products.html')
-          PY
-          rm -f .github/workflows/*.yml
-          git config user.name "demo-site-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add -A
-          git commit -q -m "catalog: load batch 2 (358 Saudi price-list items)" || echo nothing
-          git push
